@@ -2,16 +2,17 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
-from main import app, get_async_session
-import models
 
+from fastapi_proj import models
+from fastapi_proj.main import app, get_async_session
 
 TEST_DATABASE_URL = "sqlite+aiosqlite:///./test.db"
 test_engine = create_async_engine(TEST_DATABASE_URL)
 
 TestingSessionLocal = sessionmaker(
-    test_engine, class_=AsyncSession, expire_on_commit=False
-)
+    bind=test_engine, class_=AsyncSession, expire_on_commit=False
+)  # type: ignore
+
 
 @pytest.fixture(scope="function", autouse=True)
 async def test_db():
@@ -20,7 +21,6 @@ async def test_db():
     yield
     async with test_engine.begin() as conn:
         await conn.run_sync(models.Recipes.metadata.drop_all)
-
 
 
 @pytest.fixture(scope="function")
@@ -43,9 +43,9 @@ async def test_create_recipe(client):
     """Тест создания рецепта"""
     recipe_data = {
         "name": "Pasta Carbonara",
-        "cooking_time": '30',
+        "cooking_time": "30",
         "ingredients": "Pasta, eggs, cheese",
-        "description": "A classic Italian dish."
+        "description": "A classic Italian dish.",
     }
 
     response = client.post("/recipes", json=recipe_data)
@@ -66,7 +66,7 @@ async def test_get_all_recipes(client):
             name="Test Recipe",
             cooking_time=20,
             ingredients="Test ingredients",
-            description="Test description"
+            description="Test description",
         )
         session.add(new_recipe)
         await session.commit()
@@ -84,9 +84,9 @@ async def test_get_single_recipe(client):
     async with TestingSessionLocal() as session:
         new_recipe = models.Recipes(
             name="Test Recipe",
-            cooking_time='20',
+            cooking_time="20",
             ingredients="Test ingredients",
-            description="Test description"
+            description="Test description",
         )
         session.add(new_recipe)
         await session.commit()
@@ -96,7 +96,7 @@ async def test_get_single_recipe(client):
     assert response.status_code == 200
     data = response.json()
     assert data["name"] == "Test Recipe"
-    assert data["cooking_time"] == '20'
+    assert data["cooking_time"] == "20"
     assert data["ingredients"] == "Test ingredients"
     assert data["description"] == "Test description"
 
@@ -116,9 +116,9 @@ async def test_update_view_count(client):
     async with TestingSessionLocal() as session:
         new_recipe = models.Recipes(
             name="Test Recipe",
-            cooking_time='20',
+            cooking_time="20",
             ingredients="Test ingredients",
-            description="Test description"
+            description="Test description",
         )
         session.add(new_recipe)
         await session.commit()
