@@ -1,0 +1,49 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+image: python:3.12.3
+
+stages:
+  - test
+
+
+before_script:
+    - pip install -r requirements.txt
+
+
+unittest:
+  stage: test
+  script:
+    - pytest fastapi_proj/tests
+  tags:
+    - ext
+
+mypy:
+  stage: test
+  script:
+    - mypy fastapi_proj/
+  tags:
+    - ext
+
+black:
+  stage: test
+  script:
+    - black --diff --check fastapi_proj/
+  tags:
+    - ext
+
+isort:
+  stage: test
+  script:
+    - isort --diff --check-only --profile black fastapi_proj/
+  tags:
+    - ext
+
+flask8:
+  stage: test
+  script:
+    - flake8 fastapi_proj/
+  tags:
+    - ext
+    
