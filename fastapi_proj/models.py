@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String
 
-from database import Base
+from fastapi_proj.database import Base
 
 
 class Recipes(Base):
@@ -13,9 +13,11 @@ class Recipes(Base):
     cooking_time = Column(String, nullable=False)
 
     def __repr__(self):
-        return {'id recipes': self.id,
-                'name': self.name,
-                'ingredients': self.ingredients,
-                'description': self.description,
-                'count_search': self.count_search,
-                'cooking_time': self.cooking_time}
+        return {
+            "id recipes": self.id,
+            "name": self.name,
+            "ingredients": self.ingredients,
+            "description": self.description,
+            "count_search": self.count_search,
+            "cooking_time": self.cooking_time,
+        }
