@@ -1,0 +1,13 @@
+black==24.3.0
+flake8==7.1.2
+flake8-bugbear==24.12.12
+flake8-pie==0.16.0
+isort==6.0.1
+mypy==1.15.0
+pytest==8.3.4
+fastapi==0.115.11
+sqlalchemy==2.0.39
+uvicorn==0.34.0
+aiosqlite==0.21.0
+httpx==0.28.1
+pytest-asyncio==0.25.3
