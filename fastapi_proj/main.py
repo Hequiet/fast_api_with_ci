@@ -22,7 +22,6 @@ async def lifespan(app: FastAPI):
     yield
     await engine.dispose()
 
-
 app = FastAPI(title='RecipesAPI',
               description='API for managing the recipes book',
               lifespan=lifespan)
